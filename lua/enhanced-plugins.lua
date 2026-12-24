@@ -231,17 +231,16 @@ require("lazy").setup({
           },
         },
         win = {
+          -- which-key v3 passes unknown keys to nvim_open_win. An invalid one
+          -- (e.g. the v2 `margin`) makes it error out with eventignore=all
+          -- still set, which silently disables every autocommand.
           border = "rounded",
-          position = "bottom",
-          margin = { 1, 0, 1, 0 },
-          padding = { 2, 2, 2, 2 },
-          winblend = 0
+          height = { min = 4, max = 25 },
+          padding = { 1, 2 },
         },
         layout = {
-          height = { min = 4, max = 25 },
           width = { min = 20, max = 50 },
           spacing = 3,
-          align = "left",
         },
       })
     end,
