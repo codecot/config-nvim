@@ -74,7 +74,10 @@ safe_autocmd("VimResized", {
 })
 
 -- File type specific settings
-local filetype = augroup("FileType", { clear = true })
+-- Do not name this group after an event: a group called "FileType" makes the
+-- stock `au! FileType *` in syntax.vim parse as "group FileType, all events"
+-- and fail with E1155.
+local filetype = augroup("UserFileType", { clear = true })
 
 -- Disable auto commenting on new line
 safe_autocmd("FileType", {

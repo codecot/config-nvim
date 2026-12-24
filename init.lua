@@ -3,14 +3,6 @@
 -- To use the LSP / experimental profile instead, copy init-complex.lua over
 -- this file and restart Neovim.
 
--- Enable syntax early, before plugins register their FileType autocommands.
--- Some Neovim builds error with `E1155: Cannot define autocommands for ALL
--- events` when the stock syntax/syntax.vim runs `au! FileType *` against a
--- large autocommand table (i.e. the default post-init `syntax on`). Running it
--- now, while that table is still small, sources the file cleanly once and makes
--- the later default a no-op. Highlighting itself is handled by treesitter.
-pcall(vim.cmd, "syntax enable")
-
 require("options")
 require("keymaps")
 require("autocmds")
