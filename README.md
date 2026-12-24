@@ -74,6 +74,30 @@ nvim   # lazy.nvim will install plugins on first launch
 
 On first launch, wait for the plugins to install and then restart Neovim.
 
+## Zsh
+
+The `zsh/` directory holds the matching shell setup: Oh My Zsh with
+Powerlevel10k, autosuggestions, syntax highlighting and fzf key bindings
+(`Ctrl-R` history, `Ctrl-T` files, `Alt-C` directories; needs fzf 0.48+).
+
+```bash
+sudo apt install zsh fzf fd-find     # expose fdfind as `fd`, see above
+
+git clone https://github.com/ohmyzsh/ohmyzsh.git ~/.oh-my-zsh
+C=~/.oh-my-zsh/custom
+git clone --depth=1 https://github.com/romkatv/powerlevel10k.git $C/themes/powerlevel10k
+git clone https://github.com/zsh-users/zsh-autosuggestions.git $C/plugins/zsh-autosuggestions
+git clone https://github.com/zsh-users/zsh-syntax-highlighting.git $C/plugins/zsh-syntax-highlighting
+
+# Copy the files, keeping a *.backup of anything already there
+for f in zshrc zprofile p10k.zsh; do
+  cp -b -S .backup ~/.config/nvim/zsh/$f ~/.$f
+done
+exec zsh
+```
+
+These are copies: after editing `~/.zshrc`, copy it back here to share it.
+
 ## Configuration profiles
 
 The active profile is the file named `init.lua`. The Default profile ships as
@@ -132,6 +156,7 @@ fresh clone.
 │   ├── plugins.lua            # legacy plugin set used by init-complex.lua
 │   ├── lsp.lua               # legacy LSP setup (Complex profile)
 │   └── no-compiler-plugins.lua
+├── zsh/                       # zshrc, zprofile, p10k.zsh (see "Zsh")
 ├── test-config.sh             # smoke-test script
 ├── test-final.sh              # broader smoke-test script
 ├── verify-repo.sh             # repo hygiene check
