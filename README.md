@@ -89,14 +89,16 @@ git clone --depth=1 https://github.com/romkatv/powerlevel10k.git $C/themes/power
 git clone https://github.com/zsh-users/zsh-autosuggestions.git $C/plugins/zsh-autosuggestions
 git clone https://github.com/zsh-users/zsh-syntax-highlighting.git $C/plugins/zsh-syntax-highlighting
 
-# Copy the files, keeping a *.backup of anything already there
+# Symlink the files, keeping a *.backup of anything already there
 for f in zshrc zprofile p10k.zsh; do
-  cp -b -S .backup ~/.config/nvim/zsh/$f ~/.$f
+  [ -L ~/.$f ] || ln -s -b -S .backup ~/.config/nvim/zsh/$f ~/.$f
 done
 exec zsh
 ```
 
-These are copies: after editing `~/.zshrc`, copy it back here to share it.
+The files in `~` are symlinks into this repo, so edits to `~/.zshrc` show up in
+`git diff` here. Installers like to append to `~/.zshrc`: review the diff before
+committing, and keep secrets out of it.
 
 ## Configuration profiles
 
