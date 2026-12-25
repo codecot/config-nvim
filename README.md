@@ -100,6 +100,22 @@ The files in `~` are symlinks into this repo, so edits to `~/.zshrc` show up in
 `git diff` here. Installers like to append to `~/.zshrc`: review the diff before
 committing, and keep secrets out of it.
 
+## Tmux
+
+`tmux/tmux.conf`: prefix `Ctrl-a`, `|` and `-` to split, vi-style copy mode and
+zsh as the default shell (expects `/usr/bin/zsh`).
+
+```bash
+sudo apt install tmux
+git clone https://github.com/tmux-plugins/tpm ~/.tmux/plugins/tpm
+
+# Symlink the file, keeping a *.backup of anything already there
+[ -L ~/.tmux.conf ] || ln -s -b -S .backup ~/.config/nvim/tmux/tmux.conf ~/.tmux.conf
+```
+
+Then start tmux and press `Ctrl-a` `I` to install the plugins. In a tmux that is
+already running, load the config with `tmux source-file ~/.tmux.conf`.
+
 ## Configuration profiles
 
 The active profile is the file named `init.lua`. The Default profile ships as
@@ -159,6 +175,7 @@ fresh clone.
 │   ├── lsp.lua               # legacy LSP setup (Complex profile)
 │   └── no-compiler-plugins.lua
 ├── zsh/                       # zshrc, zprofile, p10k.zsh (see "Zsh")
+├── tmux/                      # tmux.conf (see "Tmux")
 ├── test-config.sh             # smoke-test script
 ├── test-final.sh              # broader smoke-test script
 ├── verify-repo.sh             # repo hygiene check
